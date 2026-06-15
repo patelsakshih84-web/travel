@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gujarat Yatra - Tour & Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron:   #E07B39;
+    --deep-teal: #0D4C60;
+    --sky:       #1A8FA8;
+    --cream:     #FDF6EE;
+    --sand:      #F5E6CC;
+    --dark:      #0B2533;
+    --muted:     #6E8A96;
+    --white:     #FFFFFF;
+    --radius:    14px;
+    --shadow:    0 8px 32px rgba(13,76,96,.13);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--dark); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(11,37,51,.95); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    border-bottom: 2px solid var(--saffron);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { font-size: 28px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); }
+  .logo-text span { color: var(--saffron); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: #cce4ed; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-cta { background: var(--saffron); color: var(--white); border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; }
+  .nav-cta:hover { background: #c56926; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+  .mobile-menu { display: none; position: fixed; top: 68px; left: 0; width: 100%; background: var(--dark); padding: 20px 5%; z-index: 999; flex-direction: column; gap: 16px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--white); text-decoration: none; font-size: 16px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh; padding-top: 68px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--deep-teal) 60%, #1a6a80 100%);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: .06;
+    background-image: radial-gradient(circle, var(--saffron) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; padding: 60px 5%; max-width: 700px; }
+  .hero-badge { display: inline-block; background: rgba(224,123,57,.2); border: 1px solid var(--saffron); color: var(--saffron); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 24px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 72px); line-height: 1.1; color: var(--white); margin-bottom: 20px; }
+  .hero-title em { color: var(--saffron); font-style: normal; }
+  .hero-subtitle { font-size: 18px; color: #9fc8d8; line-height: 1.7; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--saffron); color: var(--white); padding: 14px 32px; border-radius: 10px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: .2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: #c56926; transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--white); padding: 14px 32px; border-radius: 10px; border: 2px solid rgba(255,255,255,.4); font-size: 16px; font-weight: 600; cursor: pointer; transition: .2s; text-decoration: none; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--white); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--saffron); font-weight: 700; }
+  .stat-label { font-size: 13px; color: #7ab0c4; margin-top: 4px; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 80px 5%; }
+  .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); color: var(--dark); margin-bottom: 16px; }
+  .section-subtitle { font-size: 16px; color: var(--muted); max-width: 550px; line-height: 1.7; }
+  .section-header { margin-bottom: 52px; }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: var(--white); }
+  .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .dest-card {
+    border-radius: var(--radius); overflow: hidden; position: relative;
+    box-shadow: var(--shadow); cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    background: var(--dark); height: 340px;
+  }
+  .dest-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(13,76,96,.22); }
+  .dest-img {
+    width: 100%; height: 100%; object-fit: cover; opacity: .7;
+    transition: opacity .3s, transform .4s;
+    font-size: 80px; display: flex; align-items: center; justify-content: center;
+  }
+  .dest-card:hover .dest-img { opacity: .5; transform: scale(1.04); }
+  .dest-emoji-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 90px;
+    background: linear-gradient(160deg, var(--deep-teal), var(--dark));
+    transition: transform .4s;
+  }
+  .dest-card:hover .dest-emoji-bg { transform: scale(1.04); }
+  .dest-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(11,37,51,.95) 0%, transparent 100%);
+    padding: 24px 20px 20px;
+  }
+  .dest-state { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--saffron); }
+  .dest-name { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--white); margin: 4px 0; }
+  .dest-info { display: flex; gap: 16px; font-size: 13px; color: #9ab; margin-top: 8px; }
+  .dest-tag { background: var(--saffron); color: var(--white); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 50px; position: absolute; top: 16px; right: 16px; }
+
+  /* ── PACKAGES ── */
+  #packages { background: var(--cream); }
+  .pkg-tabs { display: flex; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+  .pkg-tab { padding: 10px 22px; border-radius: 50px; border: 2px solid #dde8ec; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--white); color: var(--muted); transition: .2s; }
+  .pkg-tab.active, .pkg-tab:hover { background: var(--deep-teal); color: var(--white); border-color: var(--deep-teal); }
+  .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .pkg-card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); transition: transform .3s;
+  }
+  .pkg-card:hover { transform: translateY(-4px); }
+  .pkg-header { padding: 24px 24px 0; }
+  .pkg-emoji { font-size: 42px; margin-bottom: 12px; }
+  .pkg-badge { display: inline-block; background: var(--sand); color: var(--saffron); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-bottom: 10px; }
+  .pkg-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 6px; }
+  .pkg-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .pkg-body { padding: 16px 24px; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .pkg-features li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4a6070; }
+  .pkg-features li::before { content: '✓'; color: var(--sky); font-weight: 700; }
+  .pkg-footer { padding: 16px 24px 24px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #eef3f6; }
+  .pkg-price { font-family: 'Playfair Display', serif; }
+  .pkg-price span { font-size: 11px; color: var(--muted); font-family: 'Poppins', sans-serif; }
+  .pkg-price strong { font-size: 26px; color: var(--saffron); display: block; }
+  .pkg-book { background: var(--deep-teal); color: var(--white); border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; }
+  .pkg-book:hover { background: var(--sky); }
+
+  /* ── REGISTRATION / BOOKING ── */
+  #booking { background: var(--deep-teal); }
+  #booking .section-title { color: var(--white); }
+  #booking .section-subtitle { color: #9fc8d8; }
+  .booking-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .booking-info h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); margin: 32px 0 12px; }
+  .booking-features { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .booking-features li { display: flex; align-items: center; gap: 12px; color: #b8d8e4; font-size: 15px; }
+  .booking-features li .feat-icon { width: 36px; height: 36px; background: rgba(224,123,57,.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .booking-form { background: var(--white); border-radius: var(--radius); padding: 36px; box-shadow: 0 16px 48px rgba(0,0,0,.2); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 7px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 2px solid #dde8ec; border-radius: 9px;
+    font-size: 14px; font-family: 'Poppins', sans-serif; color: var(--dark);
+    background: var(--cream); outline: none; transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--sky); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { width: 100%; padding: 15px; background: var(--saffron); color: var(--white); border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: .2s; }
+  .form-submit:hover { background: #c56926; transform: translateY(-2px); }
+  .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual { background: linear-gradient(135deg, var(--deep-teal), var(--sky)); border-radius: var(--radius); padding: 48px; text-align: center; }
+  .about-visual .big-emoji { font-size: 100px; display: block; margin-bottom: 20px; }
+  .about-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .about-num-card { background: rgba(255,255,255,.12); border-radius: 12px; padding: 18px; text-align: center; }
+  .about-num-card strong { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--white); display: block; }
+  .about-num-card span { font-size: 12px; color: rgba(255,255,255,.7); }
+  .about-text p { font-size: 16px; color: #4a6070; line-height: 1.8; margin-bottom: 20px; }
+  .about-points { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .about-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--dark); }
+  .about-points li .pt-icon { color: var(--saffron); font-size: 20px; margin-top: 1px; }
+
+  /* ── BUS PACKAGES ── */
+  #bus-packages { background: var(--cream); }
+  .bus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .bus-card { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); transition: transform .3s; border-left: 4px solid var(--saffron); }
+  .bus-card:hover { transform: translateY(-4px); }
+  .bus-icon { font-size: 40px; margin-bottom: 14px; }
+  .bus-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dark); margin-bottom: 8px; }
+  .bus-route { font-size: 13px; color: var(--sky); font-weight: 600; margin-bottom: 10px; }
+  .bus-details { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .bus-detail-tag { background: var(--cream); color: var(--muted); font-size: 12px; padding: 4px 10px; border-radius: 50px; }
+  .bus-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid #eef3f6; }
+  .bus-price { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--saffron); font-weight: 700; }
+  .bus-book { background: var(--saffron); color: var(--white); border: none; padding: 8px 18px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+  .bus-book:hover { background: var(--deep-teal); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-cards { display: flex; flex-direction: column; gap: 20px; }
+  .contact-card { background: var(--cream); border-radius: var(--radius); padding: 24px; display: flex; gap: 18px; align-items: flex-start; }
+  .cc-icon { width: 50px; height: 50px; background: var(--saffron); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .cc-title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+  .cc-detail { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .contact-form { background: var(--cream); border-radius: var(--radius); padding: 36px; }
+  .contact-form .form-title { font-size: 20px; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--dark); padding: 60px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .logo-text { font-size: 20px; }
+  .footer-desc { font-size: 14px; color: #7a9aaa; line-height: 1.8; margin: 16px 0 24px; max-width: 280px; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link { width: 38px; height: 38px; background: rgba(255,255,255,.08); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; transition: background .2s; }
+  .social-link:hover { background: var(--saffron); }
+  .footer-col h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 14px; color: #7a9aaa; text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--saffron); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; color: #557080; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6);
+    z-index: 2000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: var(--radius); padding: 40px; max-width: 500px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 16px; right: 20px; font-size: 24px; cursor: pointer; color: var(--muted); background: none; border: none; line-height: 1; }
+  .modal-close:hover { color: var(--dark); }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .success-msg { display: none; text-align: center; padding: 20px 0; }
+  .success-msg .success-icon { font-size: 60px; margin-bottom: 16px; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 8px; }
+  .success-msg p { color: var(--muted); font-size: 15px; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 30px; right: 30px; background: var(--deep-teal); color: var(--white); padding: 14px 24px; border-radius: 10px; font-size: 14px; font-weight: 500; z-index: 3000; transform: translateY(100px); opacity: 0; transition: .4s; box-shadow: var(--shadow); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .booking-wrapper, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .about-visual { padding: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .pkg-footer { flex-direction: column; gap: 14px; align-items: flex-start; }
+    .pkg-book { width: 100%; }
+    nav { padding: 0 4%; }
+    section { padding: 60px 4%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-icon">🗺️</span>
+    <span class="logo-text">Gujarat <span>Yatra</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#bus-packages">Bus Tours</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openBookingModal()">Book Now</button>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#destinations" onclick="closeMenu()">🗺 Destinations</a>
+  <a href="#packages" onclick="closeMenu()">📦 Packages</a>
+  <a href="#bus-packages" onclick="closeMenu()">🚌 Bus Tours</a>
+  <a href="#about" onclick="closeMenu()">ℹ️ About</a>
+  <a href="#contact" onclick="closeMenu()">📞 Contact</a>
+  <a href="#booking" onclick="closeMenu()">✈️ Book Now</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Gujarat's #1 Travel Partner</div>
+    <h1 class="hero-title">Explore India,<br>Beyond <em>Borders</em></h1>
+    <p class="hero-subtitle">Gujarat thi sharu thaine Himalaya sudhi — amara sathe safar karo aur har jagah ki yaad sambhalo. Premium bus tours, flight packages aur guided trips ek click ma.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">📦 Packages Juo</a>
+      <button class="btn-secondary" onclick="openBookingModal()">✈️ Booking Karo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Khush Yaatri</div></div>
+      <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Destinations</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Varsho no Anubhav</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Santosh Dar</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESTINATIONS ═══ -->
+<section id="destinations">
+  <div class="section-header">
+    <p class="section-tag">Out-of-State Destinations</p>
+    <h2 class="section-title">India na Sundar Sthal</h2>
+    <p class="section-subtitle">Gujarat thi door, parantu amara sathe karib — explore karo India na best tourist places</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-emoji-bg">🏔️</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Himachal Pradesh</div>
+        <div class="dest-name">Shimla – Manali</div>
+        <div class="dest-info"><span>🌡 15°C</span><span>✈️ Flight + Bus</span><span>⏱ 7 Divas</span></div>
+      </div>
+      <div class="dest-tag">Popular</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-emoji-bg">🏖️</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Goa</div>
+        <div class="dest-name">Goa Beaches</div>
+        <div class="dest-info"><span>🌡 28°C</span><span>🚌 Bus</span><span>⏱ 5 Divas</span></div>
+      </div>
+      <div class="dest-tag">Trending</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-emoji-bg">🏛️</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Rajasthan</div>
+        <div class="dest-name">Jaipur – Udaipur</div>
+        <div class="dest-info"><span>🌡 32°C</span><span>🚌 Bus</span><span>⏱ 6 Divas</span></div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-emoji-bg">❄️</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Jammu & Kashmir</div>
+        <div class="dest-name">Kashmir Valley</div>
+        <div class="dest-info"><span>🌡 10°C</span><span>✈️ Flight</span><span>⏱ 8 Divas</span></div>
+      </div>
+      <div class="dest-tag">New</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-emoji-bg">🌿</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Kerala</div>
+        <div class="dest-name">Kerala Backwaters</div>
+        <div class="dest-info"><span>🌡 27°C</span><span>✈️ Flight</span><span>⏱ 7 Divas</span></div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-emoji-bg">🏯</div>
+      <div class="dest-overlay">
+        <div class="dest-state">Uttar Pradesh</div>
+        <div class="dest-name">Agra – Varanasi</div>
+        <div class="dest-info"><span>🌡 30°C</span><span>🚌 Bus</span><span>⏱ 5 Divas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section id="packages">
+  <div class="section-header">
+    <p class="section-tag">Tour Packages</p>
+    <h2 class="section-title">Amara Best Packages</h2>
+    <p class="section-subtitle">Budget thi Luxury sudhi — tamara maate best tour package pasand karo</p>
+  </div>
+  <div class="pkg-tabs">
+    <button class="pkg-tab active" onclick="filterPkg(this,'all')">🌐 Badha</button>
+    <button class="pkg-tab" onclick="filterPkg(this,'budget')">💚 Budget</button>
+    <button class="pkg-tab" onclick="filterPkg(this,'premium')">⭐ Premium</button>
+    <button class="pkg-tab" onclick="filterPkg(this,'luxury')">👑 Luxury</button>
+    <button class="pkg-tab" onclick="filterPkg(this,'family')">👨‍👩‍👧 Family</button>
+  </div>
+  <div class="pkg-grid" id="pkgGrid">
+
+    <div class="pkg-card" data-type="budget">
+      <div class="pkg-header">
+        <div class="pkg-emoji">🏖️</div>
+        <span class="pkg-badge">Budget</span>
+        <h3 class="pkg-name">Goa Adventure</h3>
+        <p class="pkg-desc">Goa na famous beaches, shacks aur water sports enjoy karo amara sathe.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>AC Bus – Vadodara to Goa</li>
+          <li>Hotel Accommodation (4 Nights)</li>
+          <li>Daily Breakfast & Dinner</li>
+          <li>North + South Goa Sightseeing</li>
+          <li>Guide sahit Tour</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹8,500</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Goa Adventure')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="premium">
+      <div class="pkg-header">
+        <div class="pkg-emoji">🏔️</div>
+        <span class="pkg-badge">Premium</span>
+        <h3 class="pkg-name">Shimla-Manali Delight</h3>
+        <p class="pkg-desc">Pahado ni thandi hawa aur sundar drishyo enjoy karo parivaar sathe.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Flight – Ahmedabad to Chandigarh</li>
+          <li>3-Star Hotel (6 Nights)</li>
+          <li>All Meals Included</li>
+          <li>Rohtang Pass, Solang Valley</li>
+          <li>AC Tempo Traveller Transfer</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹18,500</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Shimla-Manali Delight')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="luxury">
+      <div class="pkg-header">
+        <div class="pkg-emoji">❄️</div>
+        <span class="pkg-badge">Luxury</span>
+        <h3 class="pkg-name">Kashmir Paradise</h3>
+        <p class="pkg-desc">Dharti par swarg — Kashmir ni valleys, Dal Lake aur snow-capped peaks.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Flight – Ahmedabad to Srinagar</li>
+          <li>5-Star Hotel + Houseboat Stay</li>
+          <li>All Meals + Kahwa Tea</li>
+          <li>Gulmarg, Pahalgam, Sonmarg</li>
+          <li>Private Shikara Ride</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹32,000</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Kashmir Paradise')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="family">
+      <div class="pkg-header">
+        <div class="pkg-emoji">👨‍👩‍👧</div>
+        <span class="pkg-badge">Family</span>
+        <h3 class="pkg-name">Rajasthan Royal</h3>
+        <p class="pkg-desc">Rajasthan na forts, palaces aur vibrant culture experience karo.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>AC Bus – Ahmedabad to Jaipur</li>
+          <li>3-Star Heritage Hotel</li>
+          <li>Breakfast & Dinner</li>
+          <li>Jaipur, Udaipur, Jodhpur, Jaisalmer</li>
+          <li>Camel Safari Included</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹14,000</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Rajasthan Royal')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="premium">
+      <div class="pkg-header">
+        <div class="pkg-emoji">🌿</div>
+        <span class="pkg-badge">Premium</span>
+        <h3 class="pkg-name">Kerala Bliss</h3>
+        <p class="pkg-desc">Kerala na backwaters, hill stations aur beaches — ek unforgettable safar.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>Flight – Ahmedabad to Kochi</li>
+          <li>Houseboat Stay Included</li>
+          <li>All Meals</li>
+          <li>Munnar, Alleppey, Kovalam</li>
+          <li>Kathakali Show</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹22,000</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Kerala Bliss')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="budget">
+      <div class="pkg-header">
+        <div class="pkg-emoji">🏯</div>
+        <span class="pkg-badge">Budget</span>
+        <h3 class="pkg-name">Agra – Varanasi Darshan</h3>
+        <p class="pkg-desc">Taj Mahal ni shobha aur Kashi ni divinity — ek hi safar ma banne.</p>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>AC Sleeper Bus</li>
+          <li>Budget Hotel (4 Nights)</li>
+          <li>Breakfast Included</li>
+          <li>Taj Mahal, Ganga Aarti</li>
+          <li>Local Guide</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-price"><span>Per Person thi sharu</span><strong>₹9,800</strong></div>
+        <button class="pkg-book" onclick="openBookingModal('Agra – Varanasi Darshan')">Book Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ BOOKING SECTION ═══ -->
+<section id="booking">
+  <div class="section-header">
+    <p class="section-tag" style="color:#f4b77a">Online Registration</p>
+    <h2 class="section-title">Abhi Book Karo</h2>
+    <p class="section-subtitle">Tamaro safar plan karo aur online registration karo — bilkul simple!</p>
+  </div>
+  <div class="booking-wrapper">
+    <div class="booking-info">
+      <h3>Kem amari sathe travel karvanu?</h3>
+      <ul class="booking-features">
+        <li><div class="feat-icon">🔒</div>Secure Online Payment — 100% Safe</li>
+        <li><div class="feat-icon">📞</div>24/7 Customer Support</li>
+        <li><div class="feat-icon">✅</div>Instant Confirmation</li>
+        <li><div class="feat-icon">🔄</div>Free Cancellation (7 din pehla)</li>
+        <li><div class="feat-icon">🎯</div>Best Price Guarantee</li>
+        <li><div class="feat-icon">🏨</div>Pre-verified Hotels & Buses</li>
+      </ul>
+    </div>
+    <div class="booking-form">
+      <h3 class="form-title">✈️ Online Booking Form</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Naam *</label>
+          <input type="text" id="b_name" placeholder="Tamaru puru naam" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile *</label>
+          <input type="tel" id="b_phone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="b_email" placeholder="tamaro@email.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Package Pasand Karo *</label>
+          <select id="b_package">
+            <option value="">-- Select Package --</option>
+            <option>Goa Adventure – ₹8,500</option>
+            <option>Shimla-Manali Delight – ₹18,500</option>
+            <option>Kashmir Paradise – ₹32,000</option>
+            <option>Rajasthan Royal – ₹14,000</option>
+            <option>Kerala Bliss – ₹22,000</option>
+            <option>Agra – Varanasi – ₹9,800</option>
+            <option>Bus Tour Custom</option>
+            <option>Custom Plan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Yatriyo ni Sankhya *</label>
+          <select id="b_persons">
+            <option>1 Vyakti</option>
+            <option>2 Vyakti</option>
+            <option>3–5 Vyakti</option>
+            <option>6–10 Vyakti</option>
+            <option>10+ Group</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pravesh Tarikh</label>
+          <input type="date" id="b_start">
+        </div>
+        <div class="form-group">
+          <label>Parat Tarikh</label>
+          <input type="date" id="b_end">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Vishesh Aavashyakta (Vaikalpik)</label>
+        <textarea id="b_notes" placeholder="Koi vishesh jaruriyat hoy to lkho..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitBooking()">🚀 Booking Confirm Karo</button>
+      <p class="form-note">🔒 Tamari mahiti bilkul surakshit che. Amaru team 24 kalas ma contact karashe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BUS PACKAGES ═══ -->
+<section id="bus-packages">
+  <div class="section-header">
+    <p class="section-tag">Bus & Plan Packages</p>
+    <h2 class="section-title">Special Bus Tours</h2>
+    <p class="section-subtitle">Gujarat na major shehro thi nikalti amari luxury bus services — comfortable safar, pocket-friendly kimat</p>
+  </div>
+  <div class="bus-grid">
+    <div class="bus-card">
+      <div class="bus-icon">🚌</div>
+      <div class="bus-name">Deluxe AC Bus</div>
+      <div class="bus-route">Ahmedabad → Goa</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">📏 36 Hours</span>
+        <span class="bus-detail-tag">💺 40 Seats</span>
+        <span class="bus-detail-tag">❄️ Full AC</span>
+        <span class="bus-detail-tag">📱 WiFi</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">₹1,800 <small style="font-size:13px;color:#6E8A96;font-family:Poppins">/ per seat</small></div>
+        <button class="bus-book" onclick="openBookingModal('Ahmedabad → Goa Bus')">Book</button>
+      </div>
+    </div>
+    <div class="bus-card">
+      <div class="bus-icon">🛌</div>
+      <div class="bus-name">Sleeper AC Bus</div>
+      <div class="bus-route">Surat → Jaipur</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">📏 16 Hours</span>
+        <span class="bus-detail-tag">💺 30 Berths</span>
+        <span class="bus-detail-tag">❄️ Full AC</span>
+        <span class="bus-detail-tag">🛌 Sleeper</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">₹1,200 <small style="font-size:13px;color:#6E8A96;font-family:Poppins">/ berth</small></div>
+        <button class="bus-book" onclick="openBookingModal('Surat → Jaipur Sleeper')">Book</button>
+      </div>
+    </div>
+    <div class="bus-card">
+      <div class="bus-icon">🏎️</div>
+      <div class="bus-name">Luxury Volvo</div>
+      <div class="bus-route">Vadodara → Mumbai → Shirdi</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">📏 10 Hours</span>
+        <span class="bus-detail-tag">💺 41 Seats</span>
+        <span class="bus-detail-tag">🎬 Entertainment</span>
+        <span class="bus-detail-tag">🍱 Meals</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">₹950 <small style="font-size:13px;color:#6E8A96;font-family:Poppins">/ seat</small></div>
+        <button class="bus-book" onclick="openBookingModal('Vadodara → Shirdi Volvo')">Book</button>
+      </div>
+    </div>
+    <div class="bus-card">
+      <div class="bus-icon">🚐</div>
+      <div class="bus-name">Private Tempo Traveller</div>
+      <div class="bus-route">Group Tour – Custom Route</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">👥 12–17 Seats</span>
+        <span class="bus-detail-tag">❄️ AC</span>
+        <span class="bus-detail-tag">📍 Custom Route</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">₹4,500 <small style="font-size:13px;color:#6E8A96;font-family:Poppins">/ day</small></div>
+        <button class="bus-book" onclick="openBookingModal('Private Tempo Traveller')">Book</button>
+      </div>
+    </div>
+    <div class="bus-card">
+      <div class="bus-icon">✈️</div>
+      <div class="bus-name">Flight + Hotel Package</div>
+      <div class="bus-route">Ahmedabad → Any Indian City</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">✈️ Domestic Flight</span>
+        <span class="bus-detail-tag">🏨 3-5 Star</span>
+        <span class="bus-detail-tag">🎯 Custom Plan</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">Custom <small style="font-size:13px;color:#6E8A96;font-family:Poppins">quote</small></div>
+        <button class="bus-book" onclick="openBookingModal('Flight + Hotel Package')">Enquire</button>
+      </div>
+    </div>
+    <div class="bus-card">
+      <div class="bus-icon">🎪</div>
+      <div class="bus-name">Pilgrimage Tour Bus</div>
+      <div class="bus-route">Dwarka – Somnath – Shirdi – Tirupati</div>
+      <div class="bus-details">
+        <span class="bus-detail-tag">🕌 Dharmik</span>
+        <span class="bus-detail-tag">🙏 VIP Darshan</span>
+        <span class="bus-detail-tag">🍽 Pure Veg</span>
+      </div>
+      <div class="bus-price-row">
+        <div class="bus-price">₹7,500 <small style="font-size:13px;color:#6E8A96;font-family:Poppins">/ person</small></div>
+        <button class="bus-book" onclick="openBookingModal('Pilgrimage Tour')">Book</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <span class="big-emoji">🗺️</span>
+      <p style="color:rgba(255,255,255,.8);font-size:16px;line-height:1.7">Gujarat thi sharu thata amara safar — tamne har jagah shurakshit, comfortable aur yaaadgar banava maate.</p>
+      <div class="about-nums">
+        <div class="about-num-card"><strong>2009</strong><span>Thi Sharu</span></div>
+        <div class="about-num-card"><strong>5000+</strong><span>Khush Yaatri</span></div>
+        <div class="about-num-card"><strong>120+</strong><span>Destinations</span></div>
+        <div class="about-num-card"><strong>50+</strong><span>Expert Guides</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">Amara Vishay Ma</p>
+      <h2 class="section-title">Gujarat Yatra Koni?</h2>
+      <p>Gujarat Yatra ek trusted travel company che jeni shuruat 2009 ma Ahmedabad ma thayi hati. Amaro uddhesh ek j che — tamara sapana na destination tak tamne safely aur affordably pahonchadvu.</p>
+      <p>Amari paase Gujarat na baroda, Surat, Rajkot, Bharuch, Himatnagar thi nirmalti buses che aur amaro experienced team tamne har step par help karse.</p>
+      <ul class="about-points">
+        <li><span class="pt-icon">🌟</span><div><strong>Certified Travel Agency</strong> — Tourism Ministry of India dvaara registered</div></li>
+        <li><span class="pt-icon">🔒</span><div><strong>100% Safe Travel</strong> — Insurance covered, GPS tracked buses</div></li>
+        <li><span class="pt-icon">💰</span><div><strong>Best Price Guarantee</strong> — Sathe j quality sathe sabse sasta</div></li>
+        <li><span class="pt-icon">📞</span><div><strong>24/7 Support</strong> — Safar dauran kabhi bhi contact karo</div></li>
+        <li><span class="pt-icon">🍽️</span><div><strong>Pure Veg Options</strong> — Jainis aur vegetarians maate alag arrangement</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-header">
+    <p class="section-tag">Contact Karo</p>
+    <h2 class="section-title">Amari Sathe Vato Karo</h2>
+    <p class="section-subtitle">Koi prashn hoy? Amari team tamne help karva taiyar che!</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="cc-icon">📍</div>
+          <div>
+            <div class="cc-title">Amaru Office</div>
+            <div class="cc-detail">Shop No. 12, Ratan Plaza,<br>Station Road, Ahmedabad – 380001<br>Gujarat, India</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">📞</div>
+          <div>
+            <div class="cc-title">Phone / WhatsApp</div>
+            <div class="cc-detail">+91 98765 43210<br>+91 79000 12345<br>Subah 9 thi Rat 9 vage</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">📧</div>
+          <div>
+            <div class="cc-title">Email</div>
+            <div class="cc-detail">info@gujaratyatra.in<br>booking@gujaratyatra.in</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">🕐</div>
+          <div>
+            <div class="cc-title">Office Kalar</div>
+            <div class="cc-detail">Somvar – Shanivar: 9:00 AM – 8:00 PM<br>Ravivar: 10:00 AM – 5:00 PM<br>Emergency: 24/7 Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 class="form-title">📩 Message Moko</h3>
+      <div class="form-group">
+        <label>Tamaru Naam</label>
+        <input type="text" id="c_name" placeholder="Tamaru naam">
+      </div>
+      <div class="form-group">
+        <label>Phone / Email</label>
+        <input type="text" id="c_contact" placeholder="Mobile ya email">
+      </div>
+      <div class="form-group">
+        <label>Vishay</label>
+        <select id="c_subject">
+          <option>Package ni Mahiti Joiye Che</option>
+          <option>Booking ni Madad Joiye</option>
+          <option>Cancellation / Refund</option>
+          <option>Bus Schedule Janna</option>
+          <option>Custom Tour Plan</option>
+          <option>Baiju Koi Kaam</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="c_msg" placeholder="Tamaro message yahan lkho..." style="min-height:120px"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitContact()">📨 Message Moko</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:0">
+        <span class="logo-icon">🗺️</span>
+        <span class="logo-text">Gujarat <span>Yatra</span></span>
+      </div>
+      <p class="footer-desc">Gujarat thi bharat sudhi — tamari har yatra ne unforgettable banavo amari sathe. 15+ varsho no vishwas, 5000+ khush yaatri.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">🐦</a>
+        <a class="social-link" href="#">▶️</a>
+        <a class="social-link" href="#">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#bus-packages">Bus Tours</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tours</h4>
+      <ul class="footer-links">
+        <li><a href="#">Goa Package</a></li>
+        <li><a href="#">Kashmir Tour</a></li>
+        <li><a href="#">Manali Trip</a></li>
+        <li><a href="#">Kerala Backwaters</a></li>
+        <li><a href="#">Rajasthan Yatra</a></li>
+        <li><a href="#">Tirtha Yatra</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help & Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Booking Policy</a></li>
+        <li><a href="#">Cancellation Rules</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Gujarat Yatra. Badha Hak Surakshit.</p>
+    <p>Made with ❤️ in Gujarat, India 🇮🇳</p>
+  </div>
+</footer>
+
+<!-- ═══ BOOKING MODAL ═══ -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalForm">
+      <h2>✈️ Package Book Karo</h2>
+      <p id="modalSubtitle">Tamari booking ni mahiti bharav</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Naam *</label>
+          <input type="text" id="m_name" placeholder="Puru naam">
+        </div>
+        <div class="form-group">
+          <label>Mobile *</label>
+          <input type="tel" id="m_phone" placeholder="+91 XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="m_email" placeholder="email@example.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Yatriyo</label>
+          <select id="m_persons">
+            <option>1</option><option>2</option><option>3-5</option><option>6-10</option><option>10+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" id="m_date">
+        </div>
+      </div>
+      <button class="form-submit" onclick="confirmModal()">✅ Confirm Booking</button>
+    </div>
+    <div class="success-msg" id="modalSuccess">
+      <div class="success-icon">🎉</div>
+      <h3>Booking Thayi!</h3>
+      <p>Amaro team 24 kalas ma tamne contact karashe. Safar maate taiyar raho!</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── NAV ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── PACKAGE FILTER ──
+  function filterPkg(btn, type) {
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pkg-card').forEach(card => {
+      card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+    });
+  }
+
+  // ── BOOKING MODAL ──
+  function openBookingModal(pkg) {
+    const modal = document.getElementById('bookingModal');
+    const sub = document.getElementById('modalSubtitle');
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    if (pkg) sub.textContent = '📦 Selected: ' + pkg;
+    else sub.textContent = 'Tamari booking ni mahiti bharav';
+    modal.classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('bookingModal').classList.remove('open');
+  }
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function confirmModal() {
+    const name = document.getElementById('m_name').value.trim();
+    const phone = document.getElementById('m_phone').value.trim();
+    if (!name || !phone) { showToast('⚠️ Naam aur Phone number jaroori che!'); return; }
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+    showToast('✅ Booking Successful! Amaro team contact karashe.');
+  }
+
+  // ── BOOKING SECTION FORM ──
+  function submitBooking() {
+    const name = document.getElementById('b_name').value.trim();
+    const phone = document.getElementById('b_phone').value.trim();
+    const email = document.getElementById('b_email').value.trim();
+    const pkg = document.getElementById('b_package').value;
+    if (!name || !phone || !email || !pkg) {
+      showToast('⚠️ Badhi * fields bharav!');
+      return;
+    }
+    showToast('🎉 Booking Successful! Amaro team 24 kalas ma contact karashe.');
+    document.querySelectorAll('#booking input, #booking select, #booking textarea').forEach(el => el.value = '');
+  }
+
+  // ── CONTACT FORM ──
+  function submitContact() {
+    const name = document.getElementById('c_name').value.trim();
+    const contact = document.getElementById('c_contact').value.trim();
+    const msg = document.getElementById('c_msg').value.trim();
+    if (!name || !contact || !msg) {
+      showToast('⚠️ Badhi mahiti bharav!');
+      return;
+    }
+    showToast('📨 Message Moklayo! Amaro team tamne jaldi reply karashe.');
+    document.querySelectorAll('#contact input, #contact select, #contact textarea').forEach(el => el.value = '');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3800);
+  }
+
+  // ── ACTIVE NAV ON SCROLL ──
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--saffron)' : '#cce4ed';
+    });
+  });
+</script>
+</body>
+</html>
